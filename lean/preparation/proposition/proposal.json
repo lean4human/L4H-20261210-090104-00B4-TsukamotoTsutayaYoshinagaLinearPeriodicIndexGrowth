@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a compact metrizable space $X$ and a fixed-point-free homeomorphism $T\\colon X\\to X$",
+      "id": "system",
+      "lean_fragment": "∃ (X : Type) (metric : MetricSpace X),\n    letI := metric\n    CompactSpace X ∧\n      ∃ T : X ≃ₜ X,\n        (∀ x : X, T x ≠ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $P_p(X,T)=\\{x\\in X:T^p(x)=x\\}$ has the subspace topology",
+      "id": "periodic-points",
+      "lean_fragment": "{x : X // (T : X → X)^[p] x = x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For prime $p$, the action on $P_p(X,T)$ is free because $T$ has no fixed point.",
+      "id": "cyclic-action",
+      "lean_fragment": "∀ x y : tsukamotoPeriodicPoints T p, y.val = T x.val →\n      ∀ i j, (f y).val i (tsukamotoCyclicSuccessor j) = (f x).val i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 0$, take $E_n(\\mathbb Z/p\\mathbb Z)$ to be the join of $n+1$ copies of the discrete group $\\mathbb Z/p\\mathbb Z$, with diagonal translation.",
+      "id": "join-model",
+      "lean_fragment": "  {w : Fin (n + 1) → Fin p → ℝ //\n    (∀ i j, 0 ≤ w i j) ∧\n    (∑ i, ∑ j, w i j) = 1 ∧\n    ∀ i j k, j ≠ k → w i j = 0 ∨ w i k = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index of a nonempty free space is the least $n$ admitting an equivariant continuous map from that space to $E_n(\\mathbb Z/p\\mathbb Z)$, with value $\\infty$ if there is no such $n$. The empty space has index $-1$.",
+      "id": "index-direction",
+      "lean_fragment": "∃ f : tsukamotoPeriodicPoints T p → tsukamotoJoinModel p n,\n    Continuous f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which the following inequality holds for some real $C>0$ and every sufficiently large prime $p$?",
+      "id": "uniform-prime-tail",
+      "lean_fragment": "∃ (C : ℝ) (p₀ : ℕ), 0 < C ∧\n          ∀ p : ℕ, Nat.Prime p → p₀ ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{ind}_p P_p(X,T)\\ge Cp\n$$",
+      "id": "linear-lower-bound",
+      "lean_fragment": "∀ n : ℕ, (n : ℝ) < C * (p : ℝ) →\n              ¬ tsukamotoHasEquivariantMap T p n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d64c89e11115104d650da57b2787e87b0e397251",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition represents the prime-periodic point set as a subtype and the finite join by barycentric coordinates. It expresses the lower bound by ruling out equivariant continuous maps in all smaller natural dimensions.",
+      "credit": "Masaki Tsukamoto, Mitsunobu Tsutaya, and Masahiko Yoshinaga posed the index question in Problem 7.1 of arXiv:2012.15372v1 and proved the upper bound in Theorem 1.2. The pinned TrureTuring dossier records a proposed construction awaiting Lean verification.",
+      "motivation": "Theorem 1.2 bounds the prime-periodic index by a linear function for each fixed-point-free compact metrizable system, with a constant that may depend on the system. Problem 7.1 asks whether one system attains that order from below across a tail of the primes.",
+      "statement": "Does there exist a compact metrizable space $X$ and a fixed-point-free homeomorphism $T\\colon X\\to X$ for which the following inequality holds for some real $C>0$ and every sufficiently large prime $p$?\n\n$$\n\\operatorname{ind}_p P_p(X,T)\\ge Cp\n$$\n\nHere $P_p(X,T)=\\{x\\in X:T^p(x)=x\\}$ has the subspace topology, and the generator of $\\mathbb Z/p\\mathbb Z$ acts on it by $T$.",
+      "title": "Linear Growth of the Index of Prime-Periodic Points (Tsukamoto–Tsutaya–Yoshinaga, Problem 7.1)"
+    },
+    "zh": {
+      "contribution": "Lean 用迭代不动点的子型表示素数周期点集，用重心坐标表示有限连接，并以排除所有低于给定实数下界的自然数维度上的等变连续映射表达指数下界。",
+      "credit": "Masaki Tsukamoto、Mitsunobu Tsutaya 和 Masahiko Yoshinaga 在 arXiv:2012.15372v1 的问题 7.1 提出指数问题，并在定理 1.2 证明线性上界。固定版本的 TrureTuring 档案记载了尚待 Lean 验证的构造方案。",
+      "motivation": "定理 1.2 给出每个无固定点紧可度量化系统的素数周期点指数的线性上界，上界常数可依赖系统。问题 7.1 问能否由同一个系统对所有充分大的素数达到这个增长阶。",
+      "statement": "是否存在紧可度量化空间 $X$ 及其无固定点的同胚 $T\\colon X\\to X$，使得对某个实数 $C>0$ 和所有充分大的素数 $p$，下式成立？\n\n$$\n\\operatorname{ind}_p P_p(X,T)\\ge Cp\n$$\n\n其中，$P_p(X,T)=\\{x\\in X:T^p(x)=x\\}$ 带子空间拓扑，$\\mathbb Z/p\\mathbb Z$ 的生成元经由 $T$ 作用于该集合。",
+      "title": "素数周期点集的指数线性增长（Tsukamoto–Tsutaya–Yoshinaga 问题 7.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090104-00B4-TsukamotoTsutayaYoshinagaLinearPeriodicIndexGrowth",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is included, the strict dimension comparison allows equality at the lower bound, and the no-map condition also handles the paper’s infinite-index convention.",
+    "correspondence": {
+      "conclusion": "For each prime at or past the cutoff, every join with natural dimension strictly below the real lower bound admits no equivariant continuous map from the periodic set.",
+      "correspondence": "The proposition by map obstruction agrees with the lower bound on the least admissible dimension. The empty periodic set admits a map at dimension zero, which rejects it under a positive bound.",
+      "definitions": "Sections 1.1 and 1.2 give the discrete cyclic join model, the index by outgoing equivariant continuous maps and the periodic set as the fixed set of the iterate. The Lean subtype, join weights and successor coordinate equation implement these objects.",
+      "hypotheses": "The system has a compatible metric, is compact and has a homeomorphism with no fixed points. A positive real constant and a common natural cutoff precede all tested primes.",
+      "reviewer": "site-review-nYjlhA3GIljqxyfHDpgMVyER6c0fOra4Ng6tvID1WUc",
+      "scope": "The frozen proposition covers the index part of Problem 7.1. The last sentence asks distinct questions about coindex and connectivity, and Theorem 1.2 supplies the upper-bound context.",
+      "source_statement": "Problem 7.1, first sentence, p. 20 of arXiv:2012.15372v1 asks for a single fixed-point-free dynamical system with prime-periodic index bounded below by C times p for all sufficiently large primes."
+    },
+    "dependencies": "The frozen text imports Mathlib and defines the periodic point subtype, cyclic successor, join model and equivariance predicate locally. No claimed TrureTuring solution is required for the source correspondence.",
+    "domains": "The carrier has its chosen metric topology. The prime, cutoff and dimension are natural numbers, the coefficient is real, and Fin p labels residues of the cyclic group.",
+    "nonvacuity": "Primes exceed every natural cutoff. Positivity makes dimension zero part of the test for each such prime, so an empty periodic set cannot pass it.",
+    "preparer": "site-publication-d64c89e11115104d650da57b2787e87b0e397251",
+    "reviewer": "site-review-nYjlhA3GIljqxyfHDpgMVyER6c0fOra4Ng6tvID1WUc",
+    "source_sha256": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380",
+    "target_digest": "f862bbd786f4192c3666b16050cb4a60b0e4b56597e2e529d67c4534680303fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Masaki Tsukamoto",
+      "Mitsunobu Tsutaya",
+      "Masahiko Yoshinaga"
+    ],
+    "locator": "§7, Problem 7.1, index question in the first sentence, printed and PDF p. 20.",
+    "path": "README.md",
+    "prior_credit": "Tsukamoto, Tsutaya, and Yoshinaga posed the question in Problem 7.1 and proved the general upper bound in Theorem 1.2. The TrureTuring dossier records a proposed lower-bound construction via independence complexes of cycles, with Lean verification pending.",
+    "revision": "d64c89e11115104d650da57b2787e87b0e397251",
+    "sha256": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380"
+  },
+  "source_digest": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380",
+  "sources": {
+    "README.md": {
+      "sha256": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Function\nopen scoped BigOperators\n\nabbrev tsukamotoPeriodicPoints {X : Type} [TopologicalSpace X]\n    (T : X ≃ₜ X) (p : ℕ) : Type :=\n  {x : X // (T : X → X)^[p] x = x}\n\n/-- Barycentric coordinates for the join of n + 1 copies of Fin p. -/\nabbrev tsukamotoJoinModel (p n : ℕ) : Type :=\n  {w : Fin (n + 1) → Fin p → ℝ //\n    (∀ i j, 0 ≤ w i j) ∧\n    (∑ i, ∑ j, w i j) = 1 ∧\n    ∀ i j k, j ≠ k → w i j = 0 ∨ w i k = 0}\n\ndef tsukamotoCyclicSuccessor {p : ℕ} (j : Fin p) : Fin p :=\n  ⟨(j.val + 1) % p, Nat.mod_lt _ (Nat.zero_lt_of_lt j.isLt)⟩\n\n/-- Equivariance identifies the coordinate at j with the coordinate at its\ncyclic successor after applying the generator. -/\ndef tsukamotoHasEquivariantMap {X : Type} [TopologicalSpace X]\n    (T : X ≃ₜ X) (p n : ℕ) : Prop :=\n  ∃ f : tsukamotoPeriodicPoints T p → tsukamotoJoinModel p n,\n    Continuous f ∧\n    ∀ x y : tsukamotoPeriodicPoints T p, y.val = T x.val →\n      ∀ i j, (f y).val i (tsukamotoCyclicSuccessor j) = (f x).val i j\n\n/-- The index is at least C times p exactly when every join model of\ndimension strictly below C times p admits no equivariant continuous map\nfrom the periodic point space. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (X : Type) (metric : MetricSpace X),\n    letI := metric\n    CompactSpace X ∧\n      ∃ T : X ≃ₜ X,\n        (∀ x : X, T x ≠ x) ∧\n        ∃ (C : ℝ) (p₀ : ℕ), 0 < C ∧\n          ∀ p : ℕ, Nat.Prime p → p₀ ≤ p →\n            ∀ n : ℕ, (n : ℝ) < C * (p : ℝ) →\n              ¬ tsukamotoHasEquivariantMap T p n\n",
+    "state": "preparing",
+    "target_digest": "f862bbd786f4192c3666b16050cb4a60b0e4b56597e2e529d67c4534680303fa"
+  },
+  "target_id": "proposition"
+}
