@@ -24,6 +24,30 @@
           "value": "肯定回答将达到定理 1.2 给出的普遍线性上界的增长阶。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is included, the strict dimension comparison allows equality at the lower bound, and the no-map condition also handles the paper’s infinite-index convention.",
+        "correspondence": {
+          "conclusion": "For each prime at or past the cutoff, every join with natural dimension strictly below the real lower bound admits no equivariant continuous map from the periodic set.",
+          "correspondence": "The proposition by map obstruction agrees with the lower bound on the least admissible dimension. The empty periodic set admits a map at dimension zero, which rejects it under a positive bound.",
+          "definitions": "Sections 1.1 and 1.2 give the discrete cyclic join model, the index by outgoing equivariant continuous maps and the periodic set as the fixed set of the iterate. The Lean subtype, join weights and successor coordinate equation implement these objects.",
+          "hypotheses": "The system has a compatible metric, is compact and has a homeomorphism with no fixed points. A positive real constant and a common natural cutoff precede all tested primes.",
+          "reviewer": "site-review-nYjlhA3GIljqxyfHDpgMVyER6c0fOra4Ng6tvID1WUc",
+          "scope": "The frozen proposition covers the index part of Problem 7.1. The last sentence asks distinct questions about coindex and connectivity, and Theorem 1.2 supplies the upper-bound context.",
+          "source_statement": "Problem 7.1, first sentence, p. 20 of arXiv:2012.15372v1 asks for a single fixed-point-free dynamical system with prime-periodic index bounded below by C times p for all sufficiently large primes."
+        },
+        "dependencies": "The frozen text imports Mathlib and defines the periodic point subtype, cyclic successor, join model and equivariance predicate locally. No claimed TrureTuring solution is required for the source correspondence.",
+        "domains": "The carrier has its chosen metric topology. The prime, cutoff and dimension are natural numbers, the coefficient is real, and Fin p labels residues of the cyclic group.",
+        "evidence": {
+          "audit_sha256": "2969d258405830bca7d2ea357542eb11f50beae0dd0c4761730f6b9951af6ae4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95e4bef4e62215cc998fa3765c242b9f18604b2a9533db5571067781cc6f4509"
+        },
+        "nonvacuity": "Primes exceed every natural cutoff. Positivity makes dimension zero part of the test for each such prime, so an empty periodic set cannot pass it.",
+        "preparer": "site-publication-d64c89e11115104d650da57b2787e87b0e397251",
+        "reviewer": "site-review-nYjlhA3GIljqxyfHDpgMVyER6c0fOra4Ng6tvID1WUc",
+        "source_sha256": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380",
+        "target_digest": "f862bbd786f4192c3666b16050cb4a60b0e4b56597e2e529d67c4534680303fa"
+      },
       "source": {
         "authors": [
           "Masaki Tsukamoto",
@@ -36,7 +60,7 @@
         "revision": "d64c89e11115104d650da57b2787e87b0e397251",
         "sha256": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f862bbd786f4192c3666b16050cb4a60b0e4b56597e2e529d67c4534680303fa"
     }
   }
