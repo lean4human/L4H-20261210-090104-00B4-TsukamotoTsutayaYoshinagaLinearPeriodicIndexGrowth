@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090104-00B4-TsukamotoTsutayaYoshinagaLinearPeriodicIndexGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a compact metrizable space $X$ and a fixed-point-free homeomorphism $T\\colon X\\to X$ for which the following inequality holds for some real $C>0$ and every sufficiently large prime $p$?\n\n$$\n\\operatorname{ind}_p P_p(X,T)\\ge Cp\n$$\n\nHere $P_p(X,T)=\\{x\\in X:T^p(x)=x\\}$ has the subspace topology, and the generator of $\\mathbb Z/p\\mathbb Z$ acts on it by $T$.",
+          "title": "Linear Growth of the Index of Prime-Periodic Points (Tsukamoto–Tsutaya–Yoshinaga, Problem 7.1)",
+          "value": "An affirmative answer would attain the order of the universal linear upper bound in Theorem 1.2."
+        },
+        "zh": {
+          "statement": "是否存在紧可度量化空间 $X$ 及其无固定点的同胚 $T\\colon X\\to X$，使得对某个实数 $C>0$ 和所有充分大的素数 $p$，下式成立？\n\n$$\n\\operatorname{ind}_p P_p(X,T)\\ge Cp\n$$\n\n其中，$P_p(X,T)=\\{x\\in X:T^p(x)=x\\}$ 带子空间拓扑，$\\mathbb Z/p\\mathbb Z$ 的生成元经由 $T$ 作用于该集合。",
+          "title": "素数周期点集的指数线性增长（Tsukamoto–Tsutaya–Yoshinaga 问题 7.1）",
+          "value": "肯定回答将达到定理 1.2 给出的普遍线性上界的增长阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Masaki Tsukamoto",
+          "Mitsunobu Tsutaya",
+          "Masahiko Yoshinaga"
+        ],
+        "locator": "§7, Problem 7.1, index question in the first sentence, printed and PDF p. 20.",
+        "path": "README.md",
+        "prior_credit": "Tsukamoto, Tsutaya, and Yoshinaga posed the question in Problem 7.1 and proved the general upper bound in Theorem 1.2. The TrureTuring dossier records a proposed lower-bound construction via independence complexes of cycles, with Lean verification pending.",
+        "revision": "d64c89e11115104d650da57b2787e87b0e397251",
+        "sha256": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380"
+      },
+      "state": "preparing",
+      "target_digest": "f862bbd786f4192c3666b16050cb4a60b0e4b56597e2e529d67c4534680303fa"
+    }
+  }
 }
