@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty carrier satisfies the fixed-point condition vacuously but fails the map obstruction at dimension zero.",
+      "clause": "system",
+      "conclusion": "A witness supplies one compact metrizable dynamical system for the entire lower bound.",
+      "definitions": "A choice of compatible metric represents metrizability. CompactSpace and the homeomorphism use its induced topology.",
+      "dependencies": "MetricSpace supplies the topology for CompactSpace and the homeomorphism type from Mathlib.",
+      "hypotheses": "Compactness holds for the carrier and every point is moved by the same homeomorphism.",
+      "nonvacuity": "Fixed-point-free compact examples exist, such as the two-point swap. The growth requirement still has to be met.",
+      "quantifiers": "The carrier, compatible metric and homeomorphism are chosen once before the constants and every prime.",
+      "scope_and_credit": "The system is fixed-point-free in the sense of §1.2 and is the object asked for in the first sentence of Problem 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the fixed set is empty, the subtype is empty and admits a vacuous map even at n equal to zero.",
+      "clause": "periodic-points",
+      "conclusion": "These are precisely the domain points of each candidate equivariant continuous map.",
+      "definitions": "The iterate operator denotes repeated application of T, with the equality imposed on the underlying point.",
+      "dependencies": "Function iteration uses the underlying homeomorphism function and the subtype carries the subspace topology.",
+      "hypotheses": "The subtype topology is inherited from X, whose topology comes from the chosen compatible metric.",
+      "nonvacuity": "Since p is prime and there are no fixed points of T, any point fixed by the p-fold iterate has least period p.",
+      "quantifiers": "For each prime in the conclusion, the subtype ranges over all points fixed by the p-fold iterate.",
+      "scope_and_credit": "The notation expands P_p(X) from Problem 7.1 using the P_n(X,T) definition in §1.2, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generator criterion also holds for p equal to two, where its action is an involution.",
+      "clause": "cyclic-action",
+      "conclusion": "The coordinate identity intertwines the two generators and hence their powers, giving equivariance for the cyclic group.",
+      "definitions": "Cyclic successor is addition by one modulo p. The equation moves the output weight at j to the successor of j.",
+      "dependencies": "The source action is obtained by restriction of the homeomorphism and the target action by diagonal coordinate permutation.",
+      "hypotheses": "T preserves the periodic subtype because it commutes with its p-fold iterate. Primality and lack of fixed points give freeness.",
+      "nonvacuity": "For each x in the subtype there is a unique y over T x, so the premise of the coordinate implication is attained.",
+      "quantifiers": "For every periodic point the equality is imposed on its image under T and on every pair of coordinate indices.",
+      "scope_and_credit": "The action follows §§1.1–1.2. The fixed-point-free condition concerns T and allows points of higher prime period.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the model is the p individual vertices. A copy of total weight zero contributes no chosen vertex.",
+      "clause": "join-model",
+      "conclusion": "Cyclic relabelling in every copy is the same translation and preserves the join conditions.",
+      "definitions": "Weights are nonnegative and sum to one. The last condition allows at most one positive vertex in each copy.",
+      "dependencies": "Finite sums, real coordinates and the topology on the finite product and subtype come from Mathlib.",
+      "hypotheses": "The finite real coordinate space and its subspace topology realize the simplicial join of the discrete copies.",
+      "nonvacuity": "Each prime p has a vertex, so the join is nonempty at every tested n. Positive total weight also gives a free action.",
+      "quantifiers": "Each natural n yields n plus one copies. Each copy has p vertices indexed by the residue labels.",
+      "scope_and_credit": "This is the explicit join model in §1.1, p. 2. The paper permits equivalent models for computing the index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper assigns the empty domain index minus one. Its unique map to the zeroth join makes the positive bound fail.",
+      "clause": "index-direction",
+      "conclusion": "The map starts at the periodic-point space and ends in the join. This is the direction used to define the index.",
+      "definitions": "For a nonempty free domain the least dimension with such a map is the index. The infinite case has no map at any dimension.",
+      "dependencies": "The predicate uses the subtype of periodic points, the join weights and the diagonal action in the preceding clauses.",
+      "hypotheses": "The predicate combines continuity for the two subspace topologies with the coordinate form of equivariance.",
+      "nonvacuity": "For a nonempty set of feasible natural dimensions there is a least one by well-ordering.",
+      "quantifiers": "The existence test ranges over maps for each fixed prime p and natural dimension n.",
+      "scope_and_credit": "The map criterion is the one in §1.1, p. 2. The separate coindex question in §7 uses the reverse map direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inclusive and strict cutoffs describe the same eventual condition after shifting an existential natural threshold.",
+      "clause": "uniform-prime-tail",
+      "conclusion": "Each prime in that tail must satisfy the lower bound for that one system and coefficient.",
+      "definitions": "A tail of the primes is represented by the prime predicate and the condition that p is at least the threshold.",
+      "dependencies": "Natural primality and order delimit the tail. Real multiplication is used for the bound on each tested prime.",
+      "hypotheses": "The same compact metrizable system, positive real constant and threshold are used for every qualifying prime.",
+      "nonvacuity": "There are primes beyond any natural threshold, so choosing a cutoff cannot make the prime tail empty.",
+      "quantifiers": "The existential positive real constant and natural threshold occur before the universal prime quantifier.",
+      "scope_and_credit": "The fixed positive coefficient and prime tail follow the quantifiers of Problem 7.1, p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An infinite index satisfies the absence test. An empty domain fails it because zero is tested and admits a map.",
+      "clause": "linear-lower-bound",
+      "conclusion": "The inequalities have matching directions. A least feasible dimension equal to C times p is allowed.",
+      "definitions": "The lower bound on the minimum feasible dimension is equivalent to the absence of any map below that dimension bound.",
+      "dependencies": "This uses the paper’s definition of index and the target’s equivariant-map predicate. Theorem 1.2 establishes context for the growth rate.",
+      "hypotheses": "Since C is positive and p is prime, their product is positive. The test uses real casts and requires no rounding convention.",
+      "nonvacuity": "The zero-dimension test rules out empty periodic sets on the prime tail. The target imposes the higher-dimensional tests as well.",
+      "quantifiers": "For each prime in the fixed tail, the target tests every natural n whose real value lies strictly below the bound.",
+      "scope_and_credit": "This lower bound is the first sentence of Problem 7.1. Theorem 1.2 provides the authors’ system-dependent linear upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95e4bef4e62215cc998fa3765c242b9f18604b2a9533db5571067781cc6f4509",
+  "repository": "lean4human/L4H-20261210-090104-00B4-TsukamotoTsutayaYoshinagaLinearPeriodicIndexGrowth",
+  "reviewer_operation": "site-review-nYjlhA3GIljqxyfHDpgMVyER6c0fOra4Ng6tvID1WUc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README, both decoded portal statements and assumptions, and the frozen target cover the full first sentence of arXiv:2012.15372v1 Problem 7.1. The clauses account for the system, periodic-point topology, cyclic action, join, index direction, common prime threshold and lower bound, including the zero-dimensional, empty and infinite-index cases. The two additional questions in the final sentence have separate source coordinates.",
+  "source_digest": "062eb81df61bb07d17f2095a7c61e24249ac00894750a4a676fa098f9a8ea380",
+  "target_id": "proposition"
+}
